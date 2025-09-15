@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Buenos Días Bonita</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: linear-gradient(270deg, #fce4ec, #fff0f5, #ffe4e1, #fce4ec);
+      background-size: 800% 800%;
+      animation: gradientAnim 15s ease infinite;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    @keyframes gradientAnim {
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(45deg);
+      animation: floatHeart linear infinite;
+      opacity: 0.8;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: 10px; top: 0; }
+
+    @keyframes floatHeart {
+      0% { transform: translateY(0) rotate(45deg); opacity:0.8; }
+      100% { transform: translateY(-600px) rotate(45deg); opacity:0; }
+    }
+
+    .section {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      z-index: 2;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      box-sizing: border-box;
+    }
+
+    .active {
+      display: block;
+    }
+
+    button {
+      padding: 12px;
+      font-size: 20px;
+      background: linear-gradient(135deg, #ff80ab, #ff4081);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 20px auto; /* centra horizontalmente */
+    }
+
+    button:hover {
+      transform: translateY(-3px) scale(1.1);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    #funButton {
+      background: linear-gradient(135deg, #ffb74d, #ffa726);
+      display: none;
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      z-index: 3;
+      width: 40px;
+      height: 40px;
+      font-size: 18px;
+    }
+
+    #funButton:hover {
+      background: linear-gradient(135deg, #ffa726, #ff9800);
+    }
+
+    #funMessage {
+      display: none;
+      font-weight: bold;
+      color: #ff4081;
+      margin-top: 6px;
+      font-size: 14px;
+      text-align: right;
+      position: absolute;
+      bottom: 70px;
+      right: 20px;
+      z-index: 3;
+    }
+
+    .envelope-container {
+      position: relative;
+      width: 400px;
+      height: 260px;
+      margin: 40px auto;
+      perspective: 1400px;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .envelope {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      border: 2px solid #ff80ab;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 1s ease;
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 130px;
+      background: #ff80ab;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+      z-index: 2;
+    }
+
+    .letter {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      padding: 20px 30px;
+      box-sizing: border-box;
+      transform: translateY(120%) rotateX(20deg);
+      transition: transform 1s ease 0.3s, opacity 1s ease 0.3s;
+      z-index: 1;
+      font-size: 16px;
+      line-height: 1.6;
+      opacity: 0;
+      font-family: 'Palatino Linotype', 'Book Antiqua', serif;
+      color: #444;
+      overflow-y: auto;
+    }
+
+    .letter::-webkit-scrollbar {
+      width: 8px;
+    }
+    .letter::-webkit-scrollbar-thumb {
+      background-color: #ff80ab;
+      border-radius: 4px;
+    }
+    .letter::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 4px;
+    }
+
+    .open .flap {
+      transform: rotateX(-180deg);
+    }
+
+    .open .letter {
+      transform: translateY(0) rotateX(0);
+      opacity: 1;
+    }
+
+    p {
+      margin-top: 20px;
+      font-style: italic;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="section1" class="section active">
+    <h1>Buenos Días Bonita 🌞</h1>
+    <p>Espero que este pequeño detalle te saque una sonrisa.</p>
+    <button onclick="showSection2()">✉️</button> <!-- icono centrado -->
+  </div>
+
+  <div id="section2" class="section">
+    <h2>💌 Para Ti</h2>
+    <div class="envelope-container" onclick="openEnvelope()">
+      <div class="envelope" id="envelope">
+        <div class="flap"></div>
+        <div class="letter">
+          Hola bobita 😉,<br><br>
+          Bueno esta ya te la sabes, decirte que tengas un bonito dia a pesar que ya te esclavizas y pps te pierdo :c.<br><br>
+          Come comida y no comas cuento, pero conociedote ni desayunas... porque sera 😴.<br><br>
+          JAJA pasas más tiempo en reino del sueño que viva para ti el sueño es vida y no te culpo, tranquilamente podria ser yo tambien xd.<br><br>
+          pero carajo como duermes, y aun asi te da mas sueño 🥱.<br><br>
+          para que en el dia pases 😒 y luego vas conmigo "pinche quebin" JAJA<br><br>
+          ¡No olvides sonreír hoy! 😘<br><br>
+          En fin, eso es todo Bob.<br><br>
+          Cuidate preciosa, JAJA PINCHE MONIK<br><br>
+          Besito😘
+        </div>
+      </div>
+    </div>
+
+    <button id="funButton">🔔</button>
+    <p id="funMessage">Pinche Monik deja de perder la racha 🙂</p>
+
+    <p>(Haz clic en el sobre para abrirlo)</p>
+  </div>
+
+  <script>
+    for(let i=0;i<20;i++){
+      const heart=document.createElement('div');
+      heart.className='heart';
+      heart.style.left=Math.random()*100+'vw';
+      heart.style.animationDuration=(5+Math.random()*10)+'s';
+      heart.style.width=heart.style.height=(10+Math.random()*20)+'px';
+      heart.style.bottom='-50px';
+      document.body.appendChild(heart);
+    }
+
+    function showSection2() {
+      document.getElementById('section1').classList.remove('active');
+      document.getElementById('section2').classList.add('active');
+    }
+
+    function openEnvelope() {
+      const envelope = document.getElementById('envelope');
+      envelope.classList.toggle('open');
+      const funBtn = document.getElementById('funButton');
+      if(envelope.classList.contains('open')){
+        funBtn.style.display = 'flex';
+      } else {
+        funBtn.style.display = 'none';
+        document.getElementById('funMessage').style.display = 'none';
+      }
+    }
+
+    document.getElementById('funButton').addEventListener('click', function() {
+      document.getElementById('funMessage').style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>
